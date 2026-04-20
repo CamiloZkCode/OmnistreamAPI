@@ -23,7 +23,12 @@ async def health_check():
     )
 
 
-@app.post("/api/v1/calcular-descuento", response_model=CalcularDescuentoResponse, tags=["Descuentos"])
+@app.post("/api/v1/calcular-descuento", response_model=CalcularDescuentoResponse, tags=["Descuentos"],
+          responses={
+        500: {
+            "description": "Error interno al calcular el descuento"
+        }
+        })
 async def calcular_descuento(request: CalcularDescuentoRequest):
     """
     Calcula el precio final aplicando descuentos por:
